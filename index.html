@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logística (Local)</title>
+  <style>
+    body{font-family:system-ui,sans-serif;margin:16px}
+    .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+    input,select,button{padding:8px}
+    table{border-collapse:collapse;width:100%;margin-top:12px}
+    th,td{border:1px solid #ddd;padding:8px}
+    th{background:#f5f5f5;text-align:left}
+    .pill{padding:2px 8px;border-radius:999px;background:#eee;display:inline-block}
+    .ok{background:#d9fbe0}
+    .pend{background:#fff7cc}
+    .muted{color:#666;font-size:12px}
+
+
+
+
+    /* ================================
+   RESET + BASE
+================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#f7f9fc;
+  color:#1f2933;
+  padding:12px;
+}
+
+h2{
+  font-size:1.2rem;
+  line-height:1.2;
+  margin-bottom:8px;
+}
+
+/* ================================
+   TEXTO AYUDA
+================================ */
+.muted{
+  color:#6b7280;
+  font-size:0.85rem;
+  margin-bottom:10px;
+}
+
+/* ================================
+   FILTROS / CONTROLES
+================================ */
+.row{
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+}
+
+/* móvil: 1 columna */
+.row > div{
+  width:100%;
+}
+
+label{
+  display:block;
+  font-size:0.8rem;
+  color:#6b7280;
+  margin-bottom:6px;
+}
+
+input,select,button{
+  width:100%;
+  padding:12px;
+  font-size:1rem;
+  border-radius:10px;
+  border:1px solid #d1d5db;
+  outline:none;
+  background:#fff;
+}
+
+/* botones táctiles */
+button{
+  border:none;
+  background:#2563eb;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .12s ease, filter .12s ease;
+}
+
+button:hover{filter:brightness(0.95)}
+button:active{transform:scale(0.98)}
+button:disabled{
+  background:#9ca3af;
+  cursor:not-allowed;
+}
+
+/* tablets: 2 columnas */
+@media (min-width:480px){
+  .row{grid-template-columns:repeat(2,1fr)}
+}
+
+/* desktop: 4 columnas */
+@media (min-width:900px){
+  body{padding:16px;max-width:1100px;margin:0 auto}
+  .row{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ================================
+   TABLA (desktop normal)
+================================ */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+}
+
+th,td{
+  border:1px solid #e5e7eb;
+  padding:10px;
+  text-align:left;
+  vertical-align:top;
+}
+
+th{
+  background:#f1f5f9;
+  font-size:0.9rem;
+}
+
+/* Etiquetas */
+.pill{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  background:#e5e7eb;
+  font-size:0.75rem;
+  font-weight:700;
+}
+
+/* Estados visuales */
+.ok{background:#dcfce7 !important}
+.pend{background:#fef9c3 !important}
+
+/* ================================
+   MÓVIL: tabla → tarjetas
+================================ */
+@media (max-width:767px){
+
+  table, thead, tbody, tr, th, td{display:block}
+  thead{display:none}
+
+  tr{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:12px;
+    margin-bottom:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  td{
+    border:none;
+    padding:7px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-size:0.95rem;
+  }
+
+  td::before{
+    content:"";
+    font-weight:700;
+    color:#6b7280;
+    flex:0 0 40%;
+    max-width:40%;
+  }
+
+  td:nth-child(1)::before{content:"ID"}
+  td:nth-child(2)::before{content:"Área"}
+  td:nth-child(3)::before{content:"Producto"}
+  td:nth-child(4)::before{content:"Cantidad"}
+  td:nth-child(5)::before{content:"Fecha uso"}
+  td:nth-child(6)::before{content:"Prioridad"}
+  td:nth-child(7)::before{content:"Estado"}
+  td:nth-child(8)::before{content:"Acción"}
+
+  td:last-child{
+    margin-top:8px;
+    padding-top:10px;
+    border-top:1px solid #e5e7eb;
+    display:block;
+  }
+
+  td:last-child button{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <h2>Logística – Operación diaria (sin servidor)</h2>
+  <div class="muted">
+    Base inicial: <b>db.json</b> • Cambios guardados en tu laptop (IndexedDB) • Exporta respaldo.
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <div>
+      <label>Fecha uso</label><br>
+      <input type="date" id="fFecha">
+    </div>
+    <div>
+      <label>Área (contiene)</label><br>
+      <input type="text" id="fArea" placeholder="VIP / SERVIDORES...">
+    </div>
+    <div>
+      <label>Estado</label><br>
+      <select id="fEstado">
+        <option value="">Todos</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Entregado">Entregado</option>
+        <option value="Preparado">Preparado</option>
+      </select>
+    </div>
+    <div>
+      <button id="btnCargar">Cargar</button>
+    </div>
+    <div>
+      <button id="btnExport">Exportar respaldo (.json)</button>
+    </div>
+    <div>
+      <input type="file" id="fileImport" accept="application/json" style="display:none">
+      <button id="btnImport">Importar respaldo</button>
+    </div>
+    <div>
+      <button id="btnReset" title="Vuelve a db.json y borra cambios locales">Reset local</button>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Área</th>
+        <th>Producto</th>
+        <th>Cant</th>
+        <th>Fecha uso</th>
+        <th>Prioridad</th>
+        <th>Estado</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>

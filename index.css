@@ -1,0 +1,190 @@
+/* ================================
+   RESET BÁSICO
+================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f7f9fc;
+  padding: 12px;
+  color: #1f2933;
+}
+
+/* ================================
+   TÍTULOS
+================================ */
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+/* ================================
+   CONTROLES / FILTROS
+================================ */
+
+.row {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* móvil primero */
+@media (min-width: 480px) {
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+label {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+/* botones táctiles grandes */
+button {
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* ================================
+   TABLA → TARJETAS EN MÓVIL
+================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+/* desktop normal */
+@media (min-width: 768px) {
+  th,
+  td {
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-size: 0.9rem;
+  }
+}
+
+/* ================================
+   VISTA TARJETAS (MÓVIL)
+================================ */
+
+@media (max-width: 767px) {
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    background: white;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  td {
+    border: none;
+    padding: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+  }
+
+  td::before {
+    font-weight: 600;
+    color: #6b7280;
+  }
+
+  td:nth-child(1)::before { content: "ID"; }
+  td:nth-child(2)::before { content: "Área"; }
+  td:nth-child(3)::before { content: "Producto"; }
+  td:nth-child(4)::before { content: "Cantidad"; }
+  td:nth-child(5)::before { content: "Fecha"; }
+  td:nth-child(6)::before { content: "Prioridad"; }
+  td:nth-child(7)::before { content: "Estado"; }
+
+  td:last-child {
+    margin-top: 8px;
+  }
+
+  td button {
+    width: 100%;
+  }
+}
+
+/* ================================
+   ESTADOS VISUALES
+================================ */
+
+.ok {
+  background: #dcfce7 !important;
+}
+
+.pend {
+  background: #fef9c3 !important;
+}
+
+.pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.muted {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
